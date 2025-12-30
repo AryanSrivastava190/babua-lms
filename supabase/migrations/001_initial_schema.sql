@@ -78,3 +78,5 @@ CREATE POLICY "Instructors can delete videos" ON videos
 
 
 
+
+

@@ -1,171 +1,176 @@
 "use client";
 
 import Link from "next/link";
-import FeatureStrip from "./components/FeatureStrip";
+import { motion } from "framer-motion";
+import MentorTeaser from "./components/MentorTeaser";
 
 export default function HomePage() {
   return (
     <main
       style={{
         minHeight: "100vh",
-        backgroundColor: "#0a0a0a",
-        color: "#ffffff",
-        paddingTop: "120px",
-        paddingBottom: "120px",
-        paddingLeft: "40px",
-        paddingRight: "40px",
+        backgroundColor: "#000",
+        color: "#fff",
+        position: "relative",
         overflow: "hidden",
       }}
     >
-      {/* HERO WRAPPER */}
+      {/* AMBIENT MOVING BACKGROUND */}
+      <motion.div
+        initial={{ opacity: 0.2 }}
+        animate={{ opacity: [0.15, 0.3, 0.15] }}
+        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+        style={{
+          position: "absolute",
+          inset: 0,
+          background:
+            "radial-gradient(circle at 30% 30%, rgba(52,211,153,0.25), transparent 60%)",
+          zIndex: 0,
+        }}
+      />
+
+      {/* MAIN CONTENT */}
       <div
         style={{
-          maxWidth: "1200px",
-          margin: "0 auto",
-          display: "grid",
-          gridTemplateColumns: "1fr 420px",
-          gap: "80px",
-          alignItems: "center",
+          position: "relative",
+          zIndex: 1,
+          paddingTop: 140,
+          paddingLeft: 40,
+          paddingRight: 40,
         }}
       >
-        {/* ================= LEFT CONTENT ================= */}
-        <section>
-          <p
-            style={{
-              color: "#34d399",
-              letterSpacing: 3,
-              fontSize: 12,
-              marginBottom: 18,
-            }}
-          >
-            BUILT FOR SERIOUS ENGINEERS
-          </p>
-
-          <h1
-            style={{
-              fontSize: 64,
-              fontWeight: 800,
-              lineHeight: 1.05,
-              marginBottom: 28,
-            }}
-          >
-            Learn Engineering
-            <br />
-            <span style={{ color: "#34d399" }}>
-              The Professional Way
-            </span>
-          </h1>
-
-          <p
-            style={{
-              fontSize: 18,
-              lineHeight: 1.7,
-              color: "#b5b5b5",
-              maxWidth: 520,
-              marginBottom: 48,
-            }}
-          >
-            Babua LMS is not a content library.
-            <br />
-            It is a structured engineering training system focused
-            on thinking, discipline and real-world depth.
-          </p>
-
-          <div style={{ display: "flex", gap: 20 }}>
-            <Link
-              href="/dashboard"
-              style={{
-                background: "#ffffff",
-                color: "#000000",
-                padding: "14px 30px",
-                borderRadius: 10,
-                fontWeight: 600,
-                textDecoration: "none",
-              }}
-            >
-              Explore Courses
-            </Link>
-
-            <Link
-              href="/signup"
-              style={{
-                border: "1px solid #2a2a2a",
-                padding: "14px 30px",
-                borderRadius: 10,
-                color: "#ffffff",
-                textDecoration: "none",
-              }}
-            >
-              Start Learning
-            </Link>
-          </div>
-        </section>
-
-        {/* ================= RIGHT IMAGE CARD ================= */}
-        <section
+        <div
           style={{
-            width: 360,
-            height: 460,
-            borderRadius: 18,
-            overflow: "hidden",
-            border: "1px solid #1f1f1f",
-            backgroundColor: "#111",
-            position: "relative",
+            maxWidth: 1200,
+            margin: "0 auto",
+            display: "grid",
+            gridTemplateColumns: "1fr 420px",
+            gap: 80,
+            alignItems: "center",
           }}
         >
-          {/* Glow */}
-          <div
-            style={{
-              position: "absolute",
-              inset: 0,
-              background:
-                "radial-gradient(circle at top, rgba(52,211,153,0.15), transparent 70%)",
-              zIndex: 0,
-            }}
-          />
+          {/* LEFT TEXT */}
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1 }}
+          >
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.3 }}
+              style={{
+                color: "#34d399",
+                letterSpacing: 2,
+                fontSize: 12,
+                marginBottom: 12,
+              }}
+            >
+              BUILT FOR SERIOUS ENGINEERS
+            </motion.p>
 
-          {/* Image */}
-          <img
-            src="/babua.jpg"
-            alt="Instructor"
-            style={{
-              width: "100%",
-              height: "100%",
-              objectFit: "cover",
-              display: "block",
-              filter: "grayscale(100%)",
-              position: "relative",
-              zIndex: 1,
-            }}
-          />
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.5, duration: 0.9 }}
+              style={{
+                fontSize: 60,
+                fontWeight: 800,
+                lineHeight: 1.05,
+                marginBottom: 28,
+              }}
+            >
+              Learn Engineering
+              <br />
+              <span style={{ color: "#34d399" }}>
+                The Professional Way
+              </span>
+            </motion.h1>
 
-          {/* Overlay Label */}
-          <div
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.8 }}
+              style={{
+                color: "#aaa",
+                fontSize: 18,
+                maxWidth: 520,
+                marginBottom: 44,
+              }}
+            >
+              A disciplined LMS inspired by real industry thinking —
+              not shortcuts, not certificates.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1 }}
+              style={{ display: "flex", gap: 20 }}
+            >
+              <Link
+                href="/course"
+                style={{
+                  background: "#fff",
+                  color: "#000",
+                  padding: "14px 28px",
+                  borderRadius: 12,
+                  fontWeight: 600,
+                }}
+              >
+                Explore Courses
+              </Link>
+
+              <Link
+                href="/signup"
+                style={{
+                  border: "1px solid #444",
+                  padding: "14px 28px",
+                  borderRadius: 12,
+                  color: "#fff",
+                }}
+              >
+                Start Learning
+              </Link>
+            </motion.div>
+          </motion.div>
+
+          {/* RIGHT IMAGE (CINEMATIC MOTION) */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: [1, 1.03, 1] }}
+            transition={{
+              duration: 6,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
             style={{
-              position: "absolute",
-              bottom: 16,
-              left: 16,
-              right: 16,
-              padding: "12px 14px",
-              borderRadius: 12,
-              background: "rgba(0,0,0,0.65)",
-              border: "1px solid #2a2a2a",
-              backdropFilter: "blur(6px)",
-              zIndex: 2,
+              width: 360,
+              height: 460,
+              borderRadius: 20,
+              overflow: "hidden",
+              border: "1px solid #222",
+              backgroundColor: "#111",
             }}
           >
-            <p style={{ fontWeight: 600, marginBottom: 4 }}>
-              Professional Instructor
-            </p>
-            <p style={{ fontSize: 12, color: "#9ca3af" }}>
-              DSA · Systems · Engineering Thinking
-            </p>
-          </div>
-        </section>
+            <img
+              src="/babua.jpg"
+              alt="Instructor"
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                display: "block",
+              }}
+            />
+          </motion.div>
+        </div>
       </div>
-
-      {/* FEATURE STRIP */}
-      <FeatureStrip />
+      <MentorTeaser />
     </main>
+   
+
+
+
   );
 }

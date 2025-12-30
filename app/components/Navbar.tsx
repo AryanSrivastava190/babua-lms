@@ -7,17 +7,15 @@ import { useRouter } from "next/navigation";
 
 export default function Navbar() {
   const router = useRouter();
-  const [loggedIn, setLoggedIn] = useState(false);
-  const [checking, setChecking] = useState(true);
+  const [loggedIn, setLoggedIn] = useState<boolean | null>(null);
 
   useEffect(() => {
     // Initial session check
     supabase.auth.getSession().then(({ data }) => {
       setLoggedIn(!!data.session);
-      setChecking(false);
     });
 
-    // Listen to auth changes
+    // Listen for auth changes
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, session) => {
@@ -34,7 +32,6 @@ export default function Navbar() {
     router.replace("/login");
   };
 
-  // Navbar should always render (no hiding)
   return (
     <nav
       style={{
@@ -53,61 +50,64 @@ export default function Navbar() {
       }}
     >
       {/* LOGO */}
-      <Link
-        href="/"
-        style={{ fontWeight: 800, fontSize: 18 }}
-      >
+      <Link href="/" style={{ fontWeight: 800, fontSize: 18 }}>
         Babua LMS
       </Link>
 
-      {/* ACTIONS */}
-      {!checking && (
-        <div
-          style={{
-            display: "flex",
-            gap: 24,
-            alignItems: "center",
-          }}
-        >
-          {loggedIn ? (
-            <>
-              <Link href="/dashboard">Dashboard</Link>
-              <Link href="/course">Courses</Link>
+      {/* LINKS */}
+      <div
+        style={{
+          display: "flex",
+          gap: 24,
+          alignItems: "center",
+        }}
+      >
+        {/* Public links */}
+        <Link href="/mentor">Mentor</Link>
 
-              <button
-                onClick={handleLogout}
-                style={{
-                  background: "#fff",
-                  color: "#000",
-                  padding: "8px 14px",
-                  borderRadius: 8,
-                  fontWeight: 600,
-                  border: "none",
-                  cursor: "pointer",
-                }}
-              >
-                Logout
-              </button>
-            </>
-          ) : (
-            <>
-              <Link href="/login">Login</Link>
-              <Link
-                href="/signup"
-                style={{
-                  background: "#fff",
-                  color: "#000",
-                  padding: "8px 14px",
-                  borderRadius: 8,
-                  fontWeight: 600,
-                }}
-              >
-                Sign Up
-              </Link>
-            </>
-          )}
-        </div>
-      )}
+        {loggedIn && (
+          <>
+            <Link href="/dashboard">Dashboard</Link>
+            <Link href="/course">Courses</Link>
+          </>
+        )}
+
+        {/* Auth buttons */}
+        {loggedIn === false && (
+          <>
+            <Link href="/login">Login</Link>
+            <Link
+              href="/signup"
+              style={{
+                background: "#fff",
+                color: "#000",
+                padding: "8px 14px",
+                borderRadius: 8,
+                fontWeight: 600,
+              }}
+            >
+              Sign Up
+            </Link>
+          </>
+        )}
+
+        {loggedIn === true && (
+          <button
+            onClick={handleLogout}
+            style={{
+              background: "#fff",
+              color: "#000",
+              padding: "8px 14px",
+              borderRadius: 8,
+              fontWeight: 600,
+              border: "none",
+              cursor: "pointer",
+            }}
+          >
+            Logout
+          </button>
+        )}
+      </div>
     </nav>
   );
 }
